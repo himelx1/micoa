@@ -1,0 +1,25 @@
+{
+  "name": "mecoa",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Mecoa — a 3D open-world exploration RPG for the mobile web",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "fetch-assets": "node scripts/fetch-assets.mjs",
+    "extract-anim": "node scripts/extract-ual-clips.mjs",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "three": "^0.170.0"
+  },
+  "devDependencies": {
+    "@sparticuz/chromium": "^158.0.0",
+    "@types/three": "^0.170.0",
+    "puppeteer-core": "^25.19.0",
+    "typescript": "^5.6.3",
+    "vite": "^5.4.11"
+  }
+}
