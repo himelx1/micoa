@@ -1,0 +1,18 @@
+{
+  "name": "Mecoa",
+  "short_name": "Mecoa",
+  "description": "A 3D open-world exploration RPG for the mobile web.",
+  "start_url": "./",
+  "display": "landscape",
+  "orientation": "landscape",
+  "background_color": "#0b1d2a",
+  "theme_color": "#0b1d2a",
+  "icons": [
+    {
+      "src": "./favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#0b1d2a" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="description" content="Mecoa — a 3D open-world exploration RPG for the mobile web." />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+  <title>Mecoa</title>
+</head>
+<body>
+  <div id="app">
+    <canvas id="game-canvas"></canvas>
+
+    <!-- ===================== MAIN MENU ===================== -->
+    <div id="screen-menu" class="screen active">
+      <div class="menu-backdrop"></div>
+      <div class="menu-vignette"></div>
+      <div class="menu-content">
+        <div class="game-logo">
+          <div class="game-logo-crest">✦</div>
+          <h1 class="game-logo-title">MECOA</h1>
+          <div class="game-logo-sub">— Mountain Kingdom —</div>
+        </div>
+        <nav class="menu-buttons">
+          <button id="btn-play" class="btn-fantasy btn-primary"><span class="btn-ornament">❧</span> Play <span class="btn-ornament">❧</span></button>
+          <button id="btn-settings" class="btn-fantasy">Settings</button>
+          <button id="btn-credits" class="btn-fantasy">Credits</button>
+        </nav>
+        <div class="menu-footer">
+          <span id="offline-status" class="offline-badge">Checking offline status…</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===================== LOADING ===================== -->
+    <div id="screen-loading" class="screen">
+      <div class="loading-backdrop"></div>
+      <div class="loading-content">
+        <div class="loading-emblem">⛰</div>
+        <div class="loading-title">Entering the Mountain Kingdom</div>
+        <div class="loading-bar-outer"><div id="loading-bar" class="loading-bar-inner"></div></div>
+        <div id="loading-label" class="loading-label">Preparing the world…</div>
+      </div>
+    </div>
+
+    <!-- ===================== IN-GAME HUD ===================== -->
+    <div id="screen-hud" class="screen">
+      <!-- virtual joystick (left) -->
+      <div id="joystick-zone" class="joystick-zone">
+        <div id="joystick-base" class="joystick-base"><div id="joystick-stick" class="joystick-stick"></div></div>
+      </div>
+      <!-- camera drag zone (right half, behind buttons) -->
+      <div id="camera-zone" class="camera-zone"></div>
+
+      <!-- action buttons (right) -->
+      <div class="action-cluster">
+        <button id="btn-jump" class="btn-action btn-jump" aria-label="Jump">↑<small>Jump</small></button>
+        <button id="btn-interact" class="btn-action btn-interact hidden" aria-label="Interact"><span id="interact-glyph">✋</span><small id="interact-label">Use</small></button>
+        <div class="action-row">
+          <button id="btn-sit" class="btn-action btn-small" aria-label="Sit">🧘<small>Sit</small></button>
+          <button id="btn-crouch" class="btn-action btn-small" aria-label="Crouch">▼<small>Crouch</small></button>
+          <button id="btn-camera" class="btn-action btn-small" aria-label="Toggle camera">◉<small>View</small></button>
+        </div>
+      </div>
+
+      <!-- interaction prompt -->
+      <div id="prompt" class="prompt hidden"><span id="prompt-text"></span></div>
+
+      <!-- location toast -->
+      <div id="location-toast" class="location-toast hidden">
+        <div class="location-toast-rule"></div>
+        <div id="location-name" class="location-toast-name"></div>
+      </div>
+
+      <!-- top-left: pause -->
+      <button id="btn-pause" class="btn-pause" aria-label="Pause">❚❚</button>
+    </div>
+
+    <!-- ===================== PAUSE ===================== -->
+    <div id="screen-pause" class="screen overlay">
+      <div class="panel">
+        <h2 class="panel-title">Paused</h2>
+        <div class="panel-buttons">
+          <button id="btn-resume" class="btn-fantasy btn-primary">Resume</button>
+          <button id="btn-pause-settings" class="btn-fantasy">Settings</button>
+          <button id="btn-save-quit" class="btn-fantasy">Save &amp; Quit to Menu</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===================== SETTINGS ===================== -->
+    <div id="screen-settings" class="screen overlay">
+      <div class="panel panel-wide">
+        <h2 class="panel-title">Settings</h2>
+        <div class="settings-tabs">
+          <button class="tab active" data-tab="graphics">Graphics</button>
+          <button class="tab" data-tab="audio">Audio</button>
+          <button class="tab" data-tab="camera">Camera</button>
+          <button class="tab" data-tab="controls">Controls</button>
+        </div>
+
+        <div class="tab-page active" data-page="graphics">
+          <label class="setting-row">
+            <span>Quality preset</span>
+            <select id="set-quality">
+              <option value="low">Low</option>
+              <option value="medium" selected>Medium</option>
+              <option value="high">High</option>
+            </select>
+          </label>
+          <label class="setting-row">
+            <span>Render scale <em id="set-resolution-val"></em></span>
+            <input type="range" id="set-resolution" min="50" max="100" step="5" value="100" />
+          </label>
+          <label class="setting-row">
+            <span>Shadows</span>
+            <input type="checkbox" id="set-shadows" checked />
+          </label>
+          <label class="setting-row">
+            <span>View distance <em id="set-viewdistance-val"></em></span>
+            <input type="range" id="set-viewdistance" min="2" max="6" step="1" value="4" />
+          </label>
+          <label class="setting-row">
+            <span>Vegetation density <em id="set-vegetation-val"></em></span>
+            <input type="range" id="set-vegetation" min="30" max="100" step="10" value="80" />
+          </label>
+        </div>
+
+        <div class="tab-page" data-page="audio">
+          <label class="setting-row"><span>Master volume</span><input type="range" id="set-vol-master" min="0" max="100" value="90" /></label>
+          <label class="setting-row"><span>Music volume</span><input type="range" id="set-vol-music" min="0" max="100" value="70" /></label>
+          <label class="setting-row"><span>Environment volume</span><input type="range" id="set-vol-env" min="0" max="100" value="80" /></label>
+          <label class="setting-row"><span>Character volume</span><input type="range" id="set-vol-char" min="0" max="100" value="80" /></label>
+          <label class="setting-row"><span>Mute all</span><input type="checkbox" id="set-mute" /></label>
+        </div>
+
+        <div class="tab-page" data-page="camera">
+          <label class="setting-row"><span>Look sensitivity <em id="set-sensitivity-val"></em></span><input type="range" id="set-sensitivity" min="20" max="200" value="100" /></label>
+          <label class="setting-row"><span>Camera distance <em id="set-camdistance-val"></em></span><input type="range" id="set-camdistance" min="20" max="80" value="45" /></label>
+          <label class="setting-row"><span>Invert vertical look</span><input type="checkbox" id="set-inverty" /></label>
+        </div>
+
+        <div class="tab-page" data-page="controls">
+          <label class="setting-row"><span>Joystick size <em id="set-joystick-val"></em></span><input type="range" id="set-joystick" min="70" max="130" value="100" /></label>
+          <label class="setting-row"><span>Button size <em id="set-buttons-val"></em></span><input type="range" id="set-buttons" min="70" max="130" value="100" /></label>
+          <p class="setting-hint">Desktop: WASD to move · Shift to run · Space to jump · C to crouch · F to interact · V to switch camera.</p>
+        </div>
+
+        <div class="panel-buttons">
+          <button id="btn-settings-back" class="btn-fantasy btn-primary">Back</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===================== CREDITS ===================== -->
+    <div id="screen-credits" class="screen overlay">
+      <div class="panel panel-wide">
+        <h2 class="panel-title">Credits</h2>
+        <div class="credits-scroll">
+          <p class="credits-lead">Mecoa is built with open, freely-licensed assets. Our thanks to their creators.</p>
+          <h3>Characters &amp; Animations</h3>
+          <p>Adventurers Character Pack &amp; Character Animations — <strong>Kay Lousberg (KayKit)</strong>, CC0. <span class="dim">kaylousberg.com</span></p>
+          <h3>World Models</h3>
+          <p>Nature, Medieval Village, Textured Buildings, Modular Medieval Buildings, Animated Animals, Animated Fish — <strong>Quaternius</strong>, CC0. <span class="dim">quaternius.com</span></p>
+          <p>Rabbit &amp; Boar — <strong>Quaternius</strong>, CC0 (via community mirror).</p>
+          <p>Universal Animation Library (swim &amp; climb clips) — <strong>Quaternius</strong>, CC0.</p>
+          <h3>Animal Models</h3>
+          <p>Squirrel, Bluebird, Swallow, Bee — <strong>“Poly by Google”</strong>, CC-BY 3.0, via poly.pizza.</p>
+          <h3>Engine</h3>
+          <p>Three.js — MIT. Vite — MIT. TypeScript — Apache-2.0.</p>
+          <h3>Audio &amp; Art</h3>
+          <p>All sound is synthesized in-engine. Menu &amp; loading artwork generated for Mecoa.</p>
+          <p class="dim">Mecoa is an original game. No characters, maps, or interface from existing games are used.</p>
+        </div>
+        <div class="panel-buttons">
+          <button id="btn-credits-back" class="btn-fantasy btn-primary">Back</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===================== TOAST / UTIL ===================== -->
+    <div id="toast" class="toast hidden"></div>
+  </div>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>

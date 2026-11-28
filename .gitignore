@@ -1,0 +1,16 @@
+# dependencies
+node_modules/
+
+# build output
+dist/
+.asset-manifest.json
+
+# QA artifacts
+shots/
+
+# throwaway debug probes (see docs/AGENT_GUIDE.md)
+scripts/dbg*.mjs
+
+# editor / OS
+.DS_Store
+*.local
