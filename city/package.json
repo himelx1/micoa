@@ -1,0 +1,26 @@
+{
+  "name": "civica",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Civica \u2014 an original isometric city-builder for the browser, installable as an offline PWA",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "icons": "node scripts/make-icons.mjs",
+    "test:balance": "node scripts/balance-test.mjs 30",
+    "test:smoke": "node scripts/smoke-test.mjs http://127.0.0.1:4174"
+  },
+  "dependencies": {
+    "three": "^0.170.0"
+  },
+  "devDependencies": {
+    "@sparticuz/chromium": "^158.0.1",
+    "@types/three": "^0.170.0",
+    "puppeteer-core": "^25.19.0",
+    "typescript": "^5.6.3",
+    "vite": "^5.4.11"
+  }
+}

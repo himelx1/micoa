@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <title>Civica — City Builder</title>
+    <meta
+      name="description"
+      content="Civica is a city builder you can play in the browser: lay roads, zone districts, keep the lights on and balance the budget. Installs as an app and plays offline."
+    />
+    <meta name="theme-color" content="#10141c" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Civica" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png" />
+    <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png" />
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="scene" aria-label="City view"></canvas>
+
+      <div id="boot" class="boot">
+        <div class="boot__card">
+          <div class="boot__logo" aria-hidden="true">
+            <svg viewBox="0 0 48 48" width="56" height="56">
+              <path d="M6 42V24l8-5 8 5v18z" fill="#e8a33d" />
+              <path d="M24 42V14l9-6 9 6v28z" fill="#63c6a4" />
+              <path d="M10 8h6v16h-6z" fill="#8ea2c0" />
+            </svg>
+          </div>
+          <h1 class="boot__title">Civica</h1>
+          <p class="boot__tag">A city builder that fits in a browser.</p>
+          <div class="boot__bar"><i></i></div>
+          <p class="boot__status">Surveying the land…</p>
+        </div>
+      </div>
+
+      <noscript>
+        <p style="padding: 24px; color: #e6ebf5; font: 16px/1.5 system-ui">
+          Civica needs JavaScript and WebGL to run.
+        </p>
+      </noscript>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
